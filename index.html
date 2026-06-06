@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Word Order Items</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9', // Cyan/Blue
+                        secondary: '#6366f1', // Indigo
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            scroll-behavior: smooth;
+        }
+        .futuristic-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -5px rgba(14, 165, 233, 0.1), 0 4px 6px -4px rgba(14, 165, 233, 0.05);
+            border: 1px solid rgba(14, 165, 233, 0.1);
+        }
+        .header-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .header-bg::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #475569;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+        .radio-custom:checked + label {
+            background-color: #e0f2fe;
+            border-color: #0ea5e9;
+            color: #0369a1;
+            font-weight: 500;
+        }
+        .correct-ans {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534 !important;
+        }
+        .incorrect-ans {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+        .correct-icon { color: #22c55e; margin-left: 8px; }
+        .incorrect-icon { color: #ef4444; margin-left: 8px; }
+        
+        /* Custom Progress Bar */
+        #progress-bar {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .timer-glow {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="header-bg text-white py-12 px-4 shadow-xl">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4 tracking-tight"><i class="fa-solid fa-graduation-cap text-primary mr-3"></i>Mr. Rocha’s English Class</h1>
+            <h2 class="text-2xl md:text-3xl font-light text-sky-200 mb-8">Word Order Items & Advanced Grammar</h2>
+            
+            <div class="flex flex-col md:flex-row gap-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20">
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-sky-100 mb-1">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" class="w-full bg-white/90 text-slate-800 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-sky-100 mb-1">Date</label>
+                    <input type="date" id="studentDate" class="w-full bg-white/90 text-slate-800 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-500" id="progress-text">Activity 1 of 7</span>
+            <div class="w-2/3 bg-slate-200 rounded-full h-2.5 ml-4">
+                <div class="bg-primary h-2.5 rounded-full" id="progress-bar" style="width: 14%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-8">
+        
+        <!-- ================= ACTIVITY 1 ================= -->
+        <section id="act1" class="futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex items-center mb-6 border-b pb-4">
+                <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">1</div>
+                <h3 class="text-2xl font-heading font-bold text-slate-800">Lesson 24: Word Order Items</h3>
+            </div>
+            
+            <div class="prose max-w-none text-slate-600 space-y-4 text-lg">
+                <p>All of the answer choices for a Structure item involving word order contain more or less the same words, but they are arranged in four different orders. The word order is "scrambled" in three choices; one is correct. Most items consist of three or four words.</p>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 font-mono text-sm inline-block">
+                    (A) X Y Z<br>
+                    (B) Y X Z<br>
+                    (C) Z Y X<br>
+                    (D) X Z Y
+                </div>
+                <p>Word order problems are easy to identify because the answer choices are exactly—or almost exactly—the same length, so the answer choices form a rectangle.</p>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 font-mono text-sm inline-block">
+                    (A) so far away from<br>
+                    (B) away so far from<br>
+                    (C) from so far away<br>
+                    (D) away from so far
+                </div>
+                <p>Many different types of structures are used in word order problems. One of the most common is a phrase with a superlative adjective or adverb.</p>
+                <p>Word order items are the only Structure items in which the distractors can be ungrammatical. In other Structure problems, distractors are always correct in some context. However, at least two of the choices may be grammatical. The correct choice depends on the context of the sentence.</p>
+                <p>It sometimes is easy to eliminate distractors in word order items by making sure they "fit" the rest of the sentence. If you are not sure which remaining answer is correct, use your "ear." Say the sentence to yourself (silently) to see which sounds best. Sometimes in word order problems, the answer that looks best doesn't always sound best. Don't, however, go just by the sound of the answer choices; you must consider them as part of the whole sentence.</p>
+                
+                <h4 class="text-xl font-bold text-slate-800 mt-8 mb-4 border-l-4 border-primary pl-3">Inversions</h4>
+                <p>A special type of word order problem involves inversions. This type of sentence uses question word order even though the sentence is not a question. When are inversions used?</p>
+                
+                <ul class="list-disc pl-6 space-y-4">
+                    <li>
+                        <strong>When the negative words listed below are placed at the beginning of a clause for emphasis:</strong><br>
+                        <span class="italic">not only, not until, not once, at no time, by no means, nowhere, never, seldom, rarely, scarcely, no sooner</span>
+                        <div class="bg-blue-50 text-blue-900 p-3 rounded mt-2 border-l-2 border-blue-400">
+                            Not once <strong>was he</strong> on time.<br>
+                            Seldom <strong>have I heard</strong> such beautiful music.<br>
+                            Not only <strong>did the company</strong> lose profits, but it also had to lay off workers.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>When the following expressions beginning with <em>only</em> occur at the beginning of a sentence:</strong><br>
+                        <span class="italic">only in (on, at, by, etc.), only once, only recently</span>
+                        <div class="bg-blue-50 text-blue-900 p-3 rounded mt-2 border-l-2 border-blue-400">
+                            Only in an emergency <strong>should you use</strong> this exit.<br>
+                            Only recently <strong>did she return</strong> from abroad.<br>
+                            Only by asking questions <strong>can you learn</strong>.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>When the following expressions beginning with <em>only</em> occur at the beginning of a sentence (subject and verb of the second clause are inverted):</strong><br>
+                        <span class="italic">only if, only because, only until, only when, only after</span>
+                        <div class="bg-blue-50 text-blue-900 p-3 rounded mt-2 border-l-2 border-blue-400">
+                            Only if you have a serious problem <strong>should you call</strong> Mr. Franklin at home.<br>
+                            Only when you are satisfied <strong>is the sale</strong> considered final.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>When clauses beginning with the word <em>so</em> + an adjective or participle occur at the beginning of a sentence:</strong>
+                        <div class="bg-blue-50 text-blue-900 p-3 rounded mt-2 border-l-2 border-blue-400">
+                            So rare <strong>is this coin</strong> that it belongs in a museum.<br>
+                            So confusing <strong>was the map</strong> that we had to ask a police officer for directions.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>When clauses beginning with expressions of place or order occur at the start of a sentence:</strong>
+                        <div class="bg-blue-50 text-blue-900 p-3 rounded mt-2 border-l-2 border-blue-400">
+                            In front of the museum <strong>is a statue</strong>.<br>
+                            Off the coast of California <strong>lie the Channel Islands</strong>.<br>
+                            First <strong>came a police car</strong>; then <strong>came an ambulance</strong>.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button onclick="nav(2)" class="btn-primary px-6 py-3 rounded-lg font-semibold flex items-center">Proceed to Exercise <i class="fa-solid fa-arrow-right ml-2"></i></button>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVITY 2 ================= -->
+        <section id="act2" class="hidden-section futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <div class="flex items-center">
+                    <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">2</div>
+                    <h3 class="text-2xl font-heading font-bold text-slate-800">Exercise 24</h3>
+                </div>
+            </div>
+            <p class="text-slate-600 mb-6 text-lg"><strong>Focus:</strong> Completing structure problems involving word order.<br><strong>Directions:</strong> Choose the option that correctly completes the sentence.</p>
+
+            <div id="act2-questions" class="space-y-6">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t">
+                <button onclick="nav(1)" class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full md:w-auto"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button id="btn-check-act2" onclick="checkAct2()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full md:w-auto"><i class="fa-solid fa-check-double mr-2"></i>Check Answers</button>
+                    <button onclick="nav(3)" class="btn-primary px-6 py-3 rounded-lg font-semibold w-full md:w-auto">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVITY 3 ================= -->
+        <section id="act3" class="hidden-section futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex items-center mb-6 border-b pb-4">
+                <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">3</div>
+                <h3 class="text-2xl font-heading font-bold text-slate-800">Sentence Construction (C1 Level)</h3>
+            </div>
+            <p class="text-slate-600 mb-4 text-lg"><strong>Directions:</strong> Write a grammatically correct C1-level sentence using each of the following phrases. Pay attention to subject-verb inversion where required.</p>
+            
+            <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-5 mb-8">
+                <h4 class="font-bold text-indigo-900 mb-3"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i>Examples:</h4>
+                <ul class="list-disc pl-5 text-indigo-800 space-y-2 text-sm md:text-base">
+                    <li><strong>Not only:</strong> Not only did she secure the funding, but she also finished the project ahead of schedule.</li>
+                    <li><strong>Seldom:</strong> Seldom have we witnessed such a profound shift in market dynamics.</li>
+                    <li><strong>Only recently:</strong> Only recently has the government acknowledged the severity of the crisis.</li>
+                    <li><strong>At no time:</strong> At no time were the laboratory protocols breached during the experiment.</li>
+                    <li><strong>Nowhere:</strong> Nowhere is the impact of climate change more evident than in the polar regions.</li>
+                </ul>
+            </div>
+
+            <div id="act3-questions" class="space-y-6">
+                <!-- Dynamically Populated -->
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t">
+                <button onclick="nav(2)" class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full md:w-auto"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button id="btn-check-act3" onclick="checkAct3()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full md:w-auto"><i class="fa-solid fa-check-double mr-2"></i>Check Answers</button>
+                    <button onclick="nav(4)" class="btn-primary px-6 py-3 rounded-lg font-semibold w-full md:w-auto">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVITY 4 ================= -->
+        <section id="act4" class="hidden-section futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex items-center justify-between mb-6 border-b pb-4">
+                <div class="flex items-center">
+                    <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">4</div>
+                    <h3 class="text-2xl font-heading font-bold text-slate-800">TOEFL ITP Reading Practice</h3>
+                </div>
+                <div id="timer-display" class="bg-slate-800 text-white font-mono text-2xl px-4 py-2 rounded-lg shadow-inner">09:00</div>
+            </div>
+            
+            <div class="text-center mb-6" id="timer-start-container">
+                <button onclick="startTimer()" class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-full font-bold text-lg transition shadow-lg timer-glow">
+                    <i class="fa-solid fa-clock mr-2"></i> Start 9-Minute Timer
+                </button>
+                <p class="text-sm text-slate-500 mt-2">Start the timer to unlock the reading passage and questions.</p>
+            </div>
+
+            <div id="act4-content" class="opacity-50 pointer-events-none transition-opacity duration-500">
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 mb-8 prose max-w-none text-slate-700">
+                    <h4 class="text-center font-bold text-xl mb-4">The Framework of the U.S. Government</h4>
+                    <p>The United States Constitution, drafted in 1787 and ratified in 1788, establishes a federal system of government that meticulously distributes power. A fundamental principle embedded within this document is the separation of powers, a concept heavily influenced by the Enlightenment philosopher Montesquieu. The framers of the Constitution sought to prevent any single entity from acquiring dictatorial control. Consequently, they divided the federal government into three distinct branches: the legislative, the executive, and the judicial. Each branch is vested with specific, independent powers, ensuring that governance is a collaborative, albeit sometimes contentious, endeavor.</p>
+                    <p>The legislative branch, comprised of the bicameral Congress (the Senate and the House of Representatives), is primarily responsible for enacting laws, levying taxes, and declaring war. The executive branch, headed by the President, is tasked with implementing and enforcing the laws passed by Congress, as well as managing foreign relations and commanding the armed forces. Meanwhile, the judicial branch, encompassing the Supreme Court and lower federal courts, interprets the laws and ensures their constitutionality. This structural triad forms the bedrock of American political stability.</p>
+                    <p>To further safeguard against tyranny, the Constitution incorporates a complex system of checks and balances. This mechanism allows each branch to monitor and limit the actions of the others. For instance, while Congress holds the power to pass legislation, the President can veto it. Conversely, Congress can override a presidential veto with a two-thirds majority in both chambers. The Supreme Court possesses the authority of judicial review, enabling it to invalidate laws or executive actions deemed unconstitutional. Through this intricate web of overlapping responsibilities, the framers intended to create a dynamic equilibrium, forcing compromise and preventing any unilateral exertion of absolute power.</p>
+                </div>
+
+                <div id="act4-questions" class="space-y-6">
+                    <!-- Dynamically Populated -->
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t">
+                <button onclick="nav(3)" class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full md:w-auto"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button id="btn-check-act4" onclick="checkAct4()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full md:w-auto" disabled><i class="fa-solid fa-check-double mr-2"></i>Check Answers</button>
+                    <button onclick="nav(5)" class="btn-primary px-6 py-3 rounded-lg font-semibold w-full md:w-auto">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVITY 5 ================= -->
+        <section id="act5" class="hidden-section futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex items-center mb-6 border-b pb-4">
+                <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">5</div>
+                <h3 class="text-2xl font-heading font-bold text-slate-800">Exercise 33.1: Do vs. Make</h3>
+            </div>
+            
+            <div class="bg-blue-50 border-l-4 border-primary p-4 mb-6 rounded-r-lg text-slate-700">
+                <h4 class="font-bold text-lg text-primary mb-2">Explanation: Do vs. Make</h4>
+                <p class="mb-2"><strong>DO</strong> is generally used for actions, obligations, and repetitive tasks. It focuses on the process of performing an action.</p>
+                <ul class="list-disc pl-5 mb-4 text-sm">
+                    <li><em>Examples:</em> do homework, do research, do your best, do a favor.</li>
+                </ul>
+                <p class="mb-2"><strong>MAKE</strong> is generally used when creating, producing, or constructing something new that didn't exist before.</p>
+                <ul class="list-disc pl-5 text-sm">
+                    <li><em>Examples:</em> make a cake, make a decision, make a mistake, make money.</li>
+                </ul>
+            </div>
+
+            <p class="text-slate-600 mb-6 text-lg"><strong>Directions:</strong> Select the word that correctly completes each sentence.</p>
+
+            <div id="act5-questions" class="space-y-4">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t">
+                <button onclick="nav(4)" class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full md:w-auto"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button id="btn-check-act5" onclick="checkAct5()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full md:w-auto"><i class="fa-solid fa-check-double mr-2"></i>Check Answers</button>
+                    <button onclick="nav(6)" class="btn-primary px-6 py-3 rounded-lg font-semibold w-full md:w-auto">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVITY 6 ================= -->
+        <section id="act6" class="hidden-section futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex items-center mb-6 border-b pb-4">
+                <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">6</div>
+                <h3 class="text-2xl font-heading font-bold text-slate-800">Exercise 33.2: Like, Alike, and As</h3>
+            </div>
+            
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-6 rounded-r-lg text-slate-700">
+                <h4 class="font-bold text-lg text-indigo-700 mb-2">Explanation</h4>
+                <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Like:</strong> A preposition meaning "similar to". It is followed by a noun, pronoun, or gerund. <em>(e.g., She sings like an angel.)</em></li>
+                    <li><strong>Alike:</strong> An adjective or adverb meaning "the same" or "in a similar way". It is never followed directly by an object. <em>(e.g., The two sisters look alike.)</em></li>
+                    <li><strong>As:</strong> Used to talk about a job or function, or in comparisons (as...as). It is often followed by a clause (subject + verb). <em>(e.g., He works as a manager. / It happened just as I predicted.)</em></li>
+                </ul>
+            </div>
+
+            <p class="text-slate-600 mb-6 text-lg"><strong>Directions:</strong> Select the word that correctly completes each sentence.</p>
+
+            <div id="act6-questions" class="space-y-4">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t">
+                <button onclick="nav(5)" class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full md:w-auto"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button id="btn-check-act6" onclick="checkAct6()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full md:w-auto"><i class="fa-solid fa-check-double mr-2"></i>Check Answers</button>
+                    <button onclick="nav(7)" class="btn-primary px-6 py-3 rounded-lg font-semibold w-full md:w-auto">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVITY 7 ================= -->
+        <section id="act7" class="hidden-section futuristic-card p-6 md:p-10 mb-8">
+            <div class="flex items-center mb-6 border-b pb-4">
+                <div class="bg-primary/10 text-primary w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold mr-4">7</div>
+                <h3 class="text-2xl font-heading font-bold text-slate-800">Exercise 33.3: So, Such, Too, and As</h3>
+            </div>
+            
+            <div class="bg-teal-50 border-l-4 border-teal-500 p-4 mb-6 rounded-r-lg text-slate-700">
+                <h4 class="font-bold text-lg text-teal-700 mb-2">Explanation</h4>
+                <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>So:</strong> Used before an adjective or adverb to intensify it. <em>(e.g., It was so cold.)</em></li>
+                    <li><strong>Such (a/an):</strong> Used before a noun or an adjective+noun phrase. <em>(e.g., It was such a cold day.)</em></li>
+                    <li><strong>Too:</strong> Means "more than is necessary or good". Often followed by an infinitive. <em>(e.g., It is too cold to swim.)</em></li>
+                    <li><strong>As:</strong> Used in the structure "as + adjective + as" to show equality. <em>(e.g., It is as cold as ice.)</em></li>
+                </ul>
+            </div>
+
+            <p class="text-slate-600 mb-6 text-lg"><strong>Directions:</strong> Select the word that correctly completes each sentence.</p>
+
+            <div id="act7-questions" class="space-y-4">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t">
+                <button onclick="nav(6)" class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full md:w-auto"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button id="btn-check-act7" onclick="checkAct7()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition w-full md:w-auto"><i class="fa-solid fa-check-double mr-2"></i>Check Answers</button>
+                    <button onclick="submitExam()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-bold shadow-lg transition transform hover:scale-105 w-full md:w-auto"><i class="fa-solid fa-paper-plane mr-2"></i> Submit Worksheet</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RESULTS SECTION ================= -->
+        <section id="results-sec" class="hidden-section futuristic-card p-6 md:p-10 mb-8 border-t-8 border-t-green-500">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-heading font-bold text-slate-800 mb-2">Worksheet Results</h2>
+                <p class="text-xl text-slate-500" id="results-name-date">Student: ... | Date: ...</p>
+            </div>
+
+            <!-- Requested Image -->
+            <div class="mb-10 text-center flex justify-center">
+                <img src="image1.png" alt="Class online results visual" class="max-w-full h-auto rounded-xl shadow-md border border-slate-200" onerror="this.style.display='none';">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-slate-50 rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col items-center justify-center">
+                    <h3 class="text-2xl font-bold text-slate-700 mb-4">Overall Score</h3>
+                    <div class="w-48 h-48 relative">
+                        <canvas id="overallChart"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="final-percent" class="text-4xl font-bold text-slate-800">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-6 shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-700 mb-4">Performance by Section</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-xl p-6 md:p-8 border border-blue-100">
+                <h3 class="text-2xl font-bold text-blue-900 mb-6 flex items-center"><i class="fa-solid fa-bullseye text-blue-500 mr-3"></i> 8 Specific Recommendations</h3>
+                <ol class="list-decimal pl-6 space-y-3 text-blue-800 font-medium" id="recommendations-list">
+                    <!-- Populated via JS based on scores -->
+                </ol>
+            </div>
+            
+            <div class="mt-10 text-center">
+                <button onclick="location.reload()" class="btn-primary px-8 py-3 rounded-lg font-bold shadow-lg"><i class="fa-solid fa-rotate-right mr-2"></i> Retake Worksheet</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- DATA ---
+        const act2Data = [
+            { q: "Hills known as land islands, or salt domes, are ____________ Louisiana's marshlands.", opts: ["(A) extremely interesting features of", "(B) of extremely interesting features", "(C) interesting extremely features of", "(D) extremely interesting of features"], ans: 0 },
+            { q: "____________ of chamber music is the string quartet.", opts: ["(A) The famous most form", "(B) The most famous form", "(C) The form most famous", "(D) Most the form famous"], ans: 1 },
+            { q: "Not until the seventeenth century ____________ to measure the speed of light.", opts: ["(A) did anyone even attempt", "(B) anyone did even attempt", "(C) did anyone attempt even", "(D) did even attempt anyone"], ans: 0 },
+            { q: "Alfalfa is ____________ for livestock.", opts: ["(A) a primarily grown crop", "(B) grown primarily a crop", "(C) a crop grown primarily", "(D) a grown crop primarily"], ans: 2 },
+            { q: "The Franklin stove, which became common in the 1790's, burned wood ____________ an open fireplace.", opts: ["(A) efficiently more than much", "(B) much more efficiently than", "(C) much more than efficiently", "(D) more efficiently much than"], ans: 1 },
+            { q: "Reinforced concrete is concrete that is strengthened by metal bars ____________.", opts: ["(A) in it that are embedded", "(B) embedded that are in it", "(C) are that it embedded in", "(D) that are embedded in it"], ans: 3 },
+            { q: "The type of clothing people wear tells others a lot about ____________.", opts: ["(A) who they are", "(B) are they who", "(C) they are who", "(D) who are they"], ans: 0 },
+            { q: "Most Southern states had set up primary school systems by the late eighteenth century, but only in New England ____________ and open to all students.", opts: ["(A) primary schools were free", "(B) were primary schools free", "(C) free were primary schools", "(D) were free primary schools"], ans: 1 },
+            { q: "Fungi, ____________ , do not produce chlorophyll.", opts: ["(A) as such mushrooms", "(B) mushrooms as such", "(C) such as mushrooms", "(D) mushrooms such as"], ans: 2 },
+            { q: "Seldom ____________ more than twenty minutes a night.", opts: ["(A) sleep giraffes", "(B) do giraffes sleep", "(C) giraffes do sleep", "(D) giraffes sleep"], ans: 1 },
+            { q: "____________ of the early years of space exploration was the discovery of the Van Allen radiation belt in 1958.", opts: ["(A) Perhaps the greatest triumph", "(B) The triumph perhaps greatest", "(C) The greatest perhaps triumph", "(D) The triumph greatest perhaps"], ans: 0 },
+            { q: "Today ____________ major new products without conducting elaborate market research.", opts: ["(A) corporations hardly introduce ever", "(B) hardly ever corporations introduce", "(C) hardly ever introduce corporations", "(D) corporations hardly ever introduce"], ans: 3 },
+            { q: "Across the Chesapeake Bay from the rest of the state ____________ , whose farms produce beans, tomatoes, and other garden vegetables.", opts: ["(A) there lies Maryland's Eastern Shore", "(B) lies Maryland's Eastern Shore", "(C) Maryland's Eastern Shore lies there", "(D) Maryland's Eastern Shore lies"], ans: 1 },
+            { q: "Acidophilus bacteria are ____________ in an acid medium.", opts: ["(A) those that grow best", "(B) those grow best that", "(C) that those grow best", "(D) grow best those that"], ans: 0 },
+            { q: "____________ of great apes, the gibbon is the smallest.", opts: ["(A) Four of the types", "(B) The four of types", "(C) Four types of the", "(D) Of the four types"], ans: 3 },
+            { q: "It is difficult ____________ through swamps because of tangled roots and shallow waterways.", opts: ["(A) to navigate even for small boats", "(B) for even small boats to navigate", "(C) even small boats for to navigate", "(D) even to navigate for small boats"], ans: 1 },
+            { q: "A lodestone is ____________ .", opts: ["(A) an occurring naturally magnet", "(B) a magnet naturally occurring", "(C) naturally a magnet occurring", "(D) a naturally occurring magnet"], ans: 3 },
+            { q: "So complicated ____________ that consumers who use a product are seldom aware of where all its components come from.", opts: ["(A) today trade is international", "(B) today international trade is", "(C) is international trade today", "(D) international trade is today"], ans: 2 },
+            { q: "The snow bunting is ____________ winter birds in Canada.", opts: ["(A) one most of the common", "(B) the most common one of", "(C) one of the most common", "(D) the one of most common"], ans: 2 },
+            { q: "Nashville has ____________ the capital of country music.", opts: ["(A) as long been known", "(B) been known long as", "(C) long been known as", "(D) long as been known"], ans: 2 }
+        ];
+
+        const act3Words = ["not only", "not until", "not once", "at no time", "by no means", "nowhere", "never", "seldom", "rarely", "scarcely", "no sooner", "only in", "only on", "only recently", "only once"];
+
+        const act4Data = [
+            { q: "What is the primary purpose of the passage?", opts: ["A) To explain the Enlightenment origins of the U.S.", "B) To outline the structural framework and safeguards of the U.S. government", "C) To detail the history of the Constitution's ratification", "D) To argue that the legislative branch is the most powerful"], ans: 1 },
+            { q: "The word 'vested' in paragraph 1 is closest in meaning to:", opts: ["A) Clothed", "B) Entrusted", "C) Stripped", "D) Investigated"], ans: 1 },
+            { q: "According to paragraph 1, Montesquieu's ideas influenced the framers to:", opts: ["A) Create a dictatorial control", "B) Draft the Constitution in 1787", "C) Separate the powers of government", "D) Ensure governance was always contentious"], ans: 2 },
+            { q: "The word 'bicameral' in paragraph 2 indicates that Congress:", opts: ["A) Meets twice a year", "B) Has two cameras", "C) Consists of two chambers", "D) Passed laws regarding cameras"], ans: 2 },
+            { q: "Which of the following is NOT mentioned as a responsibility of the legislative branch?", opts: ["A) Enacting laws", "B) Managing foreign relations", "C) Levying taxes", "D) Declaring war"], ans: 1 },
+            { q: "What is the main function of the judicial branch?", opts: ["A) To pass new legislation", "B) To interpret laws and check constitutionality", "C) To command the armed forces", "D) To override presidential vetoes"], ans: 1 },
+            { q: "Why did the framers incorporate a system of checks and balances?", opts: ["A) To safeguard against tyranny", "B) To make passing laws faster", "C) To give the President ultimate power", "D) To reduce the number of courts"], ans: 0 },
+            { q: "How can Congress overcome a presidential veto?", opts: ["A) By appealing to the Supreme Court", "B) By holding a national referendum", "C) With a two-thirds majority in both chambers", "D) It cannot be overcome"], ans: 2 },
+            { q: "The word 'invalidate' in paragraph 3 is closest in meaning to:", opts: ["A) Approve", "B) Nullify", "C) Complicate", "D) Establish"], ans: 1 },
+            { q: "What does 'judicial review' allow the Supreme Court to do?", opts: ["A) Appoint lower court judges", "B) Veto legislation before it reaches the President", "C) Manage foreign treaties", "D) Strike down unconstitutional laws or executive actions"], ans: 3 },
+            { q: "The phrase 'unilateral exertion' in the final paragraph refers to:", opts: ["A) Action taken independently by one party or branch", "B) A physically demanding task", "C) A compromise between multiple branches", "D) The drafting of the Constitution"], ans: 0 },
+            { q: "What is the overarching tone of the passage?", opts: ["A) Critical and skeptical", "B) Informative and objective", "C) Humorous and lighthearted", "D) Persuasive and biased"], ans: 1 }
+        ];
+
+        const act5Data = [
+            { text: "The tips of high-speed dental drills are (done/made) of tungsten steel and often contain diamonds.", ans: "made" },
+            { text: "A cottage industry is a form of manufacturing (done/made) at home.", ans: "done" },
+            { text: "Margaret Mead (did/made) fundamental contributions to both the theory and field work of anthropology.", ans: "made" },
+            { text: "Many universities receive grants to (do/make) research for the federal government.", ans: "do" },
+            { text: "Research in genetics in the early nineteenth century (did/made) much to improve agriculture.", ans: "did" },
+            { text: "Futurologists study current trends to (do/make) predictions about the future.", ans: "make" },
+            { text: "Filmmaker George Lucas has (done/made) many advances in the production of motion pictures.", ans: "made" },
+            { text: "The distinction between wildflowers and weeds is one that is often difficult to (do/make).", ans: "make" },
+            { text: "The helicopter can (do/make) jobs that no other aircraft can.", ans: "do" },
+            { text: "Yeast is added to dough to (do/make) bread light and porous.", ans: "make" }
+        ];
+
+        const act6Data = [
+            { text: "The government of the United States and that of Canada are (alike/like) in that both conduct a complete census every ten years.", ans: "alike" },
+            { text: "Fashion design, (as/like) all types of design, has been greatly aided by computers.", ans: "like" },
+            { text: "(Alike/Like) stars, galaxies tend to congregate in clusters.", ans: "Like" },
+            { text: "Fungi are the most important decomposers of forest soil, just (as/like) bacteria are the most important decomposers of grassland soil.", ans: "as" },
+            { text: "The spinal column is (alike/like) the brain in that its main functions can be classified as either sensory or motor.", ans: "like" },
+            { text: "A peanut is not actually a nut but a legume (alike/like) peas and beans.", ans: "like" },
+            { text: "The stately Government House in Annapolis serves (as/like) the residence of the Governor of Maryland.", ans: "as" },
+            { text: "The cetosaur was a dinosaur that looked much (as/like) the whales of today.", ans: "like" },
+            { text: "Fats are made up of carbon, hydrogen, and carbon atoms just (like/as) carbohydrates are.", ans: "as" },
+            { text: "One way pumpkins and watermelons are (like/alike) is that both grow on vines trailing along the surface of the ground.", ans: "alike" }
+        ];
+
+        const act7Data = [
+            { text: "The mineral talc is (so/such) soft that it can be scratched with a fingernail.", opts: ["so", "such"], ans: "so" },
+            { text: "Oceanographers use robots to explore parts of the ocean that are (so/too) deep for people to explore safely.", opts: ["so", "too"], ans: "too" },
+            { text: "(So/As) much paper money was printed during the Revolutionary War that it became almost worthless.", opts: ["So", "As"], ans: "So" },
+            { text: "The walking stick is an insect with (so/such a) close resemblance to a twig that it escapes the notice of its enemies.", opts: ["so", "such a"], ans: "such a" },
+            { text: "At present, solar cells are (so/too) expensive and inefficient to be used in the commercial generation of electricity.", opts: ["so", "too"], ans: "too" },
+            { text: "Acrylic plastics are very hard and are (so/as) clear as glass.", opts: ["so", "as"], ans: "as" },
+            { text: "Founded in 1682, Norfolk developed (so/such a) prosperous sea trade that it quickly became the largest town in Virginia.", opts: ["so", "such a"], ans: "such a" },
+            { text: "Continental islands are (so/so much) close to continents that their plant and animal life are identical to life on the mainland.", opts: ["so", "so much"], ans: "so" },
+            { text: "Timberline is the elevation on a mountainside above which temperatures become (so/too) cold for most trees to grow.", opts: ["so", "too"], ans: "too" },
+            { text: "A few people have (such/too) good eyesight that they can actually see the brightest stars during full daylight.", opts: ["such", "too"], ans: "such" }
+        ];
+
+        // --- SCORES STATE ---
+        const scores = { act2: 0, act3: 0, act4: 0, act5: 0, act6: 0, act7: 0 };
+        const totals = { act2: 20, act3: 15, act4: 12, act5: 10, act6: 10, act7: 10 };
+        let timerInterval;
+        let timeLeft = 9 * 60; // 9 minutes
+        let timerStarted = false;
+
+        // --- INIT ---
+        window.onload = () => {
+            document.getElementById('studentDate').valueAsDate = new Date();
+            renderQuestions();
+        };
+
+        function renderQuestions() {
+            // Act 2
+            const act2Div = document.getElementById('act2-questions');
+            act2Data.forEach((item, index) => {
+                let html = `<div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm"><p class="font-medium mb-3">${index + 1}. ${item.q}</p><div class="grid grid-cols-1 md:grid-cols-2 gap-2">`;
+                item.opts.forEach((opt, oIdx) => {
+                    html += `
+                    <div class="relative">
+                        <input type="radio" name="act2_q${index}" id="act2_q${index}_o${oIdx}" value="${oIdx}" class="peer hidden radio-custom">
+                        <label for="act2_q${index}_o${oIdx}" class="block p-3 border border-slate-300 rounded-lg cursor-pointer transition hover:bg-slate-50 peer-checked:bg-sky-50 peer-checked:border-primary peer-checked:text-primary">
+                            ${opt}
+                        </label>
+                    </div>`;
+                });
+                html += `</div><div id="act2_feedback${index}" class="mt-2 text-sm font-bold"></div></div>`;
+                act2Div.innerHTML += html;
+            });
+
+            // Act 3
+            const act3Div = document.getElementById('act3-questions');
+            act3Words.forEach((phrase, index) => {
+                act3Div.innerHTML += `
+                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                    <label class="block font-medium mb-2">${index + 1}. Use <span class="text-indigo-600 font-bold bg-indigo-50 px-2 py-1 rounded">"${phrase}"</span></label>
+                    <textarea id="act3_q${index}" rows="2" class="w-full border border-slate-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Write your C1 level sentence here..."></textarea>
+                    <div id="act3_feedback${index}" class="mt-2 text-sm font-bold"></div>
+                </div>`;
+            });
+
+            // Act 4
+            const act4Div = document.getElementById('act4-questions');
+            act4Data.forEach((item, index) => {
+                let html = `<div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm"><p class="font-medium mb-3">${index + 1}. ${item.q}</p><div class="flex flex-col gap-2">`;
+                item.opts.forEach((opt, oIdx) => {
+                    html += `
+                    <label class="flex items-center p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                        <input type="radio" name="act4_q${index}" value="${oIdx}" class="mr-3 w-4 h-4 text-primary focus:ring-primary">
+                        <span>${opt}</span>
+                    </label>`;
+                });
+                html += `</div><div id="act4_feedback${index}" class="mt-2 text-sm font-bold"></div></div>`;
+                act4Div.innerHTML += html;
+            });
+
+            // Act 5, 6, 7 Generators
+            generateDropdownOrRadio('act5-questions', 'act5', act5Data, ["do", "did", "done", "make", "made", "making"]);
+            generateDropdownOrRadio('act6-questions', 'act6', act6Data, ["like", "alike", "as"]);
+            
+            // Act 7 uses custom opts
+            const act7Div = document.getElementById('act7-questions');
+            act7Data.forEach((item, index) => {
+                let html = `<div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <p class="font-medium flex-1">${index + 1}. ${item.text.replace(/\(.*?\)/, '_______')}</p>
+                    <div class="flex gap-2">`;
+                item.opts.forEach(opt => {
+                    html += `
+                    <label class="cursor-pointer">
+                        <input type="radio" name="act7_q${index}" value="${opt}" class="hidden peer">
+                        <span class="px-4 py-2 border border-slate-300 rounded-lg inline-block peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition">${opt}</span>
+                    </label>`;
+                });
+                html += `</div><div id="act7_feedback${index}" class="w-full md:w-auto text-right text-sm font-bold"></div></div>`;
+                act7Div.innerHTML += html;
+            });
+        }
+
+        function generateDropdownOrRadio(containerId, actId, data, globalOpts) {
+            const div = document.getElementById(containerId);
+            data.forEach((item, index) => {
+                // simple regex to find the options in parenthesis to replace with blank
+                let text = item.text;
+                let match = text.match(/\((.*?)\)/);
+                let localOpts = match ? match[1].split('/') : globalOpts;
+                let cleanText = text.replace(/\(.*?\)/, '_______');
+
+                let html = `<div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <p class="font-medium flex-1">${index + 1}. ${cleanText}</p>
+                    <div class="flex gap-2 flex-wrap">`;
+                
+                localOpts.forEach(opt => {
+                    html += `
+                    <label class="cursor-pointer">
+                        <input type="radio" name="${actId}_q${index}" value="${opt}" class="hidden peer">
+                        <span class="px-4 py-2 border border-slate-300 rounded-lg inline-block peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition">${opt}</span>
+                    </label>`;
+                });
+                
+                html += `</div><div id="${actId}_feedback${index}" class="w-full md:w-auto text-right text-sm font-bold"></div></div>`;
+                div.innerHTML += html;
+            });
+        }
+
+        // --- NAVIGATION ---
+        function nav(step) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            if(step <= 7) {
+                document.getElementById('act' + step).classList.remove('hidden-section');
+                document.getElementById('progress-bar').style.width = ((step / 7) * 100) + '%';
+                document.getElementById('progress-text').innerText = `Activity ${step} of 7`;
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // --- TIMER ---
+        function startTimer() {
+            if(timerStarted) return;
+            timerStarted = true;
+            document.getElementById('act4-content').classList.remove('opacity-50', 'pointer-events-none');
+            document.getElementById('timer-start-container').style.display = 'none';
+            document.getElementById('btn-check-act4').disabled = false;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                let s = (timeLeft % 60).toString().padStart(2, '0');
+                document.getElementById('timer-display').innerText = `${m}:${s}`;
+                
+                if(timeLeft <= 60) document.getElementById('timer-display').classList.add('text-red-500');
+                
+                if(timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up! Checking answers automatically.");
+                    checkAct4();
+                }
+            }, 1000);
+        }
+
+        // --- GRADING LOGIC ---
+        function disableInputs(nameSelector) {
+            document.querySelectorAll(`input[name^="${nameSelector}"], textarea[id^="${nameSelector}"]`).forEach(el => el.disabled = true);
+        }
+
+        function checkAct2() {
+            let score = 0;
+            act2Data.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="act2_q${index}"]:checked`);
+                const feedback = document.getElementById(`act2_feedback${index}`);
+                
+                // Highlight logic
+                document.querySelectorAll(`input[name="act2_q${index}"]`).forEach((radio, oIdx) => {
+                    const label = radio.nextElementSibling;
+                    if(oIdx === item.ans) {
+                        label.classList.add('correct-ans');
+                    } else if (radio.checked) {
+                        label.classList.add('incorrect-ans');
+                    }
+                });
+
+                if(selected && parseInt(selected.value) === item.ans) {
+                    score++;
+                    feedback.innerHTML = `<i class="fa-solid fa-check correct-icon"></i> Correct`;
+                } else {
+                    feedback.innerHTML = `<i class="fa-solid fa-xmark incorrect-icon"></i> Incorrect`;
+                }
+            });
+            scores.act2 = score;
+            disableInputs("act2");
+            document.getElementById('btn-check-act2').disabled = true;
+            document.getElementById('btn-check-act2').innerText = `Score: ${score}/20`;
+        }
+
+        function checkAct3() {
+            let score = 0;
+            act3Words.forEach((phrase, index) => {
+                const input = document.getElementById(`act3_q${index}`);
+                const feedback = document.getElementById(`act3_feedback${index}`);
+                const val = input.value.trim().toLowerCase();
+                
+                // Basic validation: contains phrase and length > 4 words
+                if(val.includes(phrase.toLowerCase()) && val.split(' ').length > 4) {
+                    score++;
+                    input.classList.add('bg-green-50', 'border-green-500');
+                    feedback.innerHTML = `<i class="fa-solid fa-check correct-icon"></i> Acceptable structure detected.`;
+                } else {
+                    input.classList.add('bg-red-50', 'border-red-500');
+                    feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Needs review. Ensure you used "${phrase}" and wrote a full sentence.`;
+                }
+            });
+            scores.act3 = score;
+            disableInputs("act3");
+            document.getElementById('btn-check-act3').disabled = true;
+            document.getElementById('btn-check-act3').innerText = `Estimated Score: ${score}/15`;
+        }
+
+        function checkAct4() {
+            clearInterval(timerInterval);
+            let score = 0;
+            act4Data.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="act4_q${index}"]:checked`);
+                const feedback = document.getElementById(`act4_feedback${index}`);
+                
+                if(selected && parseInt(selected.value) === item.ans) {
+                    score++;
+                    feedback.innerHTML = `<i class="fa-solid fa-check correct-icon"></i> Correct`;
+                } else {
+                    feedback.innerHTML = `<i class="fa-solid fa-xmark incorrect-icon"></i> Incorrect. Correct is: ${item.opts[item.ans]}`;
+                }
+            });
+            scores.act4 = score;
+            disableInputs("act4");
+            document.getElementById('btn-check-act4').disabled = true;
+            document.getElementById('btn-check-act4').innerText = `Score: ${score}/12`;
+        }
+
+        function checkGeneralRadioAct(actId, data, totalKey) {
+            let score = 0;
+            data.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="${actId}_q${index}"]:checked`);
+                const feedback = document.getElementById(`${actId}_feedback${index}`);
+                
+                if(selected && selected.value.toLowerCase() === item.ans.toLowerCase()) {
+                    score++;
+                    feedback.innerHTML = `<i class="fa-solid fa-check correct-icon"></i> Correct`;
+                } else {
+                    feedback.innerHTML = `<i class="fa-solid fa-xmark incorrect-icon"></i> Ans: ${item.ans}`;
+                }
+            });
+            scores[totalKey] = score;
+            disableInputs(actId);
+            const btn = document.getElementById(`btn-check-${actId}`);
+            btn.disabled = true;
+            btn.innerText = `Score: ${score}/${data.length}`;
+        }
+
+        function checkAct5() { checkGeneralRadioAct('act5', act5Data, 'act5'); }
+        function checkAct6() { checkGeneralRadioAct('act6', act6Data, 'act6'); }
+        function checkAct7() { checkGeneralRadioAct('act7', act7Data, 'act7'); }
+
+        // --- SUBMIT & RESULTS ---
+        function submitExam() {
+            // Auto check any unchecked sections safely
+            if(!document.getElementById('btn-check-act2').disabled) checkAct2();
+            if(!document.getElementById('btn-check-act3').disabled) checkAct3();
+            if(!document.getElementById('btn-check-act4').disabled) checkAct4();
+            if(!document.getElementById('btn-check-act5').disabled) checkAct5();
+            if(!document.getElementById('btn-check-act6').disabled) checkAct6();
+            if(!document.getElementById('btn-check-act7').disabled) checkAct7();
+
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById('results-sec').classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+            document.getElementById('progress-bar').parentElement.parentElement.style.display = 'none';
+
+            // Set Name/Date
+            const name = document.getElementById('studentName').value || 'Guest Student';
+            const date = document.getElementById('studentDate').value || new Date().toISOString().split('T')[0];
+            document.getElementById('results-name-date').innerText = `Student: ${name} | Date: ${date}`;
+
+            const totalScore = scores.act2 + scores.act3 + scores.act4 + scores.act5 + scores.act6 + scores.act7;
+            const maxScore = totals.act2 + totals.act3 + totals.act4 + totals.act5 + totals.act6 + totals.act7;
+            const percent = Math.round((totalScore / maxScore) * 100);
+
+            document.getElementById('final-percent').innerText = `${percent}%`;
+
+            drawCharts(percent);
+            generateRecommendations(percent);
+        }
+
+        function drawCharts(overallPercent) {
+            // Overall Doughnut
+            const ctxD = document.getElementById('overallChart').getContext('2d');
+            new Chart(ctxD, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Correct', 'Incorrect'],
+                    datasets: [{
+                        data: [overallPercent, 100 - overallPercent],
+                        backgroundColor: ['#0ea5e9', '#e2e8f0'],
+                        borderWidth: 0,
+                        cutout: '80%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } }
+                }
+            });
+
+            // Bar Chart
+            const ctxB = document.getElementById('barChart').getContext('2d');
+            new Chart(ctxB, {
+                type: 'bar',
+                data: {
+                    labels: ['Word Order (A2)', 'Writing (A3)', 'Reading (A4)', 'Do/Make (A5)', 'Like/As (A6)', 'So/Too (A7)'],
+                    datasets: [{
+                        label: 'Percentage Score',
+                        data: [
+                            (scores.act2/totals.act2)*100,
+                            (scores.act3/totals.act3)*100,
+                            (scores.act4/totals.act4)*100,
+                            (scores.act5/totals.act5)*100,
+                            (scores.act6/totals.act6)*100,
+                            (scores.act7/totals.act7)*100
+                        ],
+                        backgroundColor: [
+                            '#3b82f6', '#8b5cf6', '#ef4444', '#f59e0b', '#10b981', '#06b6d4'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, max: 100 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function generateRecommendations(percent) {
+            const list = document.getElementById('recommendations-list');
+            list.innerHTML = '';
+            let recs = [];
+
+            // 1. Word Order / Inversions (Act 2)
+            if(scores.act2 / totals.act2 < 0.8) recs.push("Review inverted sentence structures (e.g., 'Not only did...', 'Seldom have...'). Study Lesson 24 notes thoroughly.");
+            else recs.push("Excellent grasp of complex word order and inversion rules.");
+
+            // 2. Writing (Act 3)
+            if(scores.act3 / totals.act3 < 0.8) recs.push("Practice writing complex sentences emphasizing negative or restrictive phrases to improve C1 writing fluency.");
+            else recs.push("Strong structural writing skills demonstrated with advanced conjunctions.");
+
+            // 3. Reading (Act 4)
+            if(scores.act4 / totals.act4 < 0.7) recs.push("Improve academic reading speed and vocabulary. Focus on inferring meaning from context in TOEFL-style texts.");
+            else recs.push("Great reading comprehension under time constraints. Maintain this pace for standardized tests.");
+
+            // 4. Do vs Make (Act 5)
+            if(scores.act5 / totals.act5 < 0.8) recs.push("Memorize common collocations for 'do' (actions/chores) and 'make' (creation/production). Flashcards can help.");
+            else recs.push("Solid understanding of 'do' vs. 'make' collocations.");
+
+            // 5. Like/Alike/As (Act 6)
+            if(scores.act6 / totals.act6 < 0.8) recs.push("Review the grammatical function of 'like' (preposition), 'alike' (adverb/adjective), and 'as' (conjunction/role).");
+            else recs.push("Perfect differentiation between 'like', 'alike', and 'as'.");
+
+            // 6. So/Such/Too (Act 7)
+            if(scores.act7 / totals.act7 < 0.8) recs.push("Master intensifiers: remember 'so' + adj/adv, but 'such a' + noun phrase. 'Too' implies an excess.");
+            else recs.push("Strong command of intensifiers and comparative adverbs.");
+
+            // 7 & 8 General
+            if(percent >= 90) {
+                recs.push("Your overall grammar accuracy is at a high C1 level. Next step: analyze subtle native-speaker idioms.");
+                recs.push("Continue reading advanced academic materials (history, science) to broaden your vocabulary context.");
+            } else if (percent >= 70) {
+                recs.push("Analyze the specific distractors in the multiple-choice questions you missed to understand the examiner's logic.");
+                recs.push("Read one academic article daily to naturally reinforce these complex grammatical structures.");
+            } else {
+                recs.push("Carefully review the feedback given for incorrect answers and re-attempt the exercises.");
+                recs.push("Consider scheduling a review session with Mr. Rocha to clarify the rules of inversion and intensifiers.");
+            }
+
+            recs.forEach(r => {
+                list.innerHTML += `<li class="bg-white/60 p-3 rounded-lg border border-blue-200">${r}</li>`;
+            });
+        }
+    </script>
+</body>
+</html>
